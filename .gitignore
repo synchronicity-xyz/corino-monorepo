@@ -1,0 +1,50 @@
+# Rust build artifacts
+/target
+target/
+build
+
+# IDE
+.idea/
+.vscode/settings.json
+.vscode/*
+
+# OS
+.DS_Store
+
+# Rust crash reports
+rustc-ice*
+
+# Coverage
+lcov.info
+
+# Environment variables
+.env
+.env.local
+
+# External dependencies (present locally but not in repo)
+lit-rust-sdk/
+sovereign-sdk/
+**/sov-*/
+dstack/
+tee_secrets_test/
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker volumes
+docker/observability
+/docker/celestia/credentials/*
+/docker/**/storage/*
+/docker/influxdb-data
+!/docker/celestia/credentials/bridge-0.addr
+!/docker/celestia/credentials/bridge-0.key
+!/docker/celestia/credentials/bridge-1.key
+!/docker/celestia/credentials/bridge-1.addr
+!/docker/celestia/bridge-2.key
+!/docker/celestia/credentials/bridge-2.addr

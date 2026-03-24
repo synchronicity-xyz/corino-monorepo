@@ -1,0 +1,67 @@
+[package]
+name = "key-generation"
+version.workspace = true
+edition.workspace = true
+description = "High-performance Rust key generation service with modular architecture"
+
+[features]
+default = []
+rollup = []
+
+[[bin]]
+name = "key-generation"
+path = "src/main.rs"
+
+[lib]
+name = "key_generation"
+path = "src/lib.rs"
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+async-trait = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+dotenvy = { workspace = true }
+ring = { workspace = true }
+rsa = { workspace = true }
+rand = { workspace = true }
+uuid = { workspace = true }
+libsodium-rs = { workspace = true }
+lit-rust-sdk = { workspace = true }
+reqwest = { workspace = true }
+lru = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+bytes = { workspace = true }
+base64 = { workspace = true }
+md5 = "0.7"
+borsh = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+ethabi = "18.0"
+sov-api-spec = { workspace = true }
+sov-modules-api = { workspace = true }
+sov-node-client = { workspace = true }
+sov-address = { workspace = true }
+
+# Rollup-specific dependencies
+# NOTE: Update these paths or use git dependencies if nebula-rollup is available
+# stf-starter = { path = "../../nebula-rollup/crates/stf", features = ["mock_da"] }
+# neb-key-management = { path = "../../nebula-rollup/crates/neb-key-management" }
+# rollup-starter = { path = "../../nebula-rollup/crates/rollup" }
+sov-modules-stf-blueprint = { workspace = true }
+sov-modules-rollup-blueprint = { workspace = true }
+sov-rollup-interface = { workspace = true }
+
+# Shared library
+nebula-kms = { path = "../nebula-kms" }
+
+[dev-dependencies]
+tokio-test = { workspace = true }

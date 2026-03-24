@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  key-retrieval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      # Configure these environment variables as needed
+      - PORT=3001
+      - API_ENDPOINT=${API_ENDPOINT:-http://localhost:3000}
+      - API_KEY=${API_KEY}
+      - LIT_NETWORK=${LIT_NETWORK:-datil-dev}
+      - CHAIN=${CHAIN:-baseSepolia}
+      - DSTACK_KEY_ID=${DSTACK_KEY_ID:-eth-wallet}
+      - DSTACK_URL=${DSTACK_URL}
+      - WEBHOOK_AUTH_KEY=${WEBHOOK_AUTH_KEY}
+      - RUST_LOG=${RUST_LOG:-info}
+    volumes:
+      # Optional: mount a volume for logs if needed
+      - ./logs:/app/logs:rw
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Optional: Add networks if you need to connect to other services
+networks:
+  default:
+    name: key-retrieval-network

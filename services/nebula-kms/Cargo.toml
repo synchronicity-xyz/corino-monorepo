@@ -1,0 +1,39 @@
+[package]
+name = "nebula-kms"
+version.workspace = true
+edition.workspace = true
+description = "Shared library for Nebula KMS services containing common types, utilities, and error handling"
+
+[lib]
+name = "nebula_kms"
+path = "src/lib.rs"
+
+[dependencies]
+# Workspace dependencies
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+axum = { workspace = true }
+dotenvy = { workspace = true }
+
+# Lit Protocol utilities (optional)
+lit-rust-sdk = { workspace = true, optional = true }
+cid = { workspace = true, optional = true }
+multihash = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+
+# TEE contract utilities (optional)
+alloy = { workspace = true, optional = true, features = ["full"] }
+
+[dev-dependencies]
+tokio-test = { workspace = true }
+
+[features]
+default = []
+testing = []
+lit-protocol = ["lit-rust-sdk", "cid", "multihash", "sha2"]
+tee-contract = ["alloy"]

@@ -1,0 +1,43 @@
+services:
+  node:
+    image: codebull/tdx:2026-1-22-v1-01
+    container_name: node
+    ports:
+      - "12346:12346"
+    environment:
+      - SOV_PROVER_MODE=skip
+      - SKIP_GUEST_BUILD=1
+      - RUST_LOG=debug
+      - SOV_OTEL_ENABLED=1
+    volumes:
+      - node-data:/app/rollup-state
+      - /var/run/dstack.sock:/var/run/dstack.sock
+    restart: "no"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:12346/sequencer/ready"]
+      start_period: 30s
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - nebula-network
+    security_opt:
+      - seccomp:unconfined
+
+  attest:
+    image: codebull/attest:latest
+    container_name: attest
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/dstack.sock:/var/run/dstack.sock
+    restart: "no"
+    networks:
+      - nebula-network
+
+networks:
+  nebula-network:
+    driver: bridge
+
+volumes:
+  node-data:

@@ -1,0 +1,56 @@
+[package]
+name = "key-retrieval"
+version.workspace = true
+edition.workspace = true
+description = "Rust-based service for retrieving and decrypting keys using Lit Protocol and Dstack SDK"
+
+[[bin]]
+name = "key-retrieval"
+path = "src/main.rs"
+
+[lib]
+name = "key_retrieval"
+path = "src/lib.rs"
+
+[dependencies]
+# External SDKs
+lit-rust-sdk = { workspace = true }
+dstack-sdk = { workspace = true }
+dstack-sdk-types = { git = "https://github.com/Dstack-TEE/dstack" }
+
+# Workspace dependencies
+tokio = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+dotenvy = { workspace = true }  # Updated from dotenv
+base64 = { workspace = true }
+hex = { workspace = true }
+ethabi = "18.0"
+uuid = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+sha2 = { workspace = true }
+rand = { workspace = true }
+alloy-signer = { workspace = true }
+alloy-signer-local = { workspace = true }
+alloy-primitives = "1.0"
+bincode = { workspace = true }
+
+# WebSocket dependencies for rollup service communication
+tokio-tungstenite = { workspace = true }
+futures-util = { workspace = true }
+
+# Shared library
+nebula-kms = { path = "../nebula-kms" }
+
+[dev-dependencies]
+tokio-test = { workspace = true }
+tempfile = { workspace = true }

@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  key-generation-rust:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: key-generation-rust
+    ports:
+      - "3000:3000"
+    environment:
+      # Core service configuration
+      - KEY_GENERATION_INTERVAL_MS=60000
+      - ENABLE_HTTP_SERVER=true
+      - HTTP_PORT=3000
+      
+      # Lit Protocol configuration
+      - LIT_NETWORK=datil-dev
+      - LIT_CHAIN=base-sepolia
+      
+      # Adapter selection
+      - GENERATION_ADAPTER=aes256
+      - ACCESS_CONTROL_ADAPTER=lit-protocol
+      - STORAGE_ADAPTER=console
+      - BROADCAST_ADAPTER=console
+      
+      # Generation adapter config
+      - GENERATION_KEYSIZE=256
+      
+      # Access control config (uncomment and configure as needed)
+      # - ACCESS_CONTROL_CONTRACT_ADDRESS=0x214fab4804719b40c04ebf70a43602a99b046bcd
+      # - ACCESS_CONTROL_FUNCTION_NAME=isUserWhitelisted
+      # - ACCESS_CONTROL_EXPECTED_VALUE=true
+      
+      # Storage config (for LRU cache adapter)
+      # - STORAGE_CAPACITY=100
+      
+      # Broadcast config (for webhook adapter)
+      # - BROADCAST_WEBHOOK_URL=https://your-webhook.com/endpoint
+      # - BROADCAST_API_KEY=your-api-key
+      # - BROADCAST_TIMEOUT=5000
+      # - BROADCAST_USE_COLORS=false
+      # - BROADCAST_INCLUDE_METADATA=true
+      
+      # Logging
+      - RUST_LOG=info
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    restart: unless-stopped

@@ -1,0 +1,46 @@
+[package]
+name = "e2e-tests"
+version.workspace = true
+edition.workspace = true
+description = "End-to-end tests for the complete Nebula KMS workflow"
+
+# This is a test-only crate
+publish = false
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+base64 = { workspace = true }
+
+# Service dependencies
+key-generation = { path = "../../key-generation" }
+key-retrieval = { path = "../../key-retrieval" }
+nebula-kms = { path = "../../nebula-kms", features = ["lit-protocol", "tee-contract"] }
+
+# External SDKs for e2e testing
+lit-rust-sdk = { workspace = true }
+dstack-sdk = { workspace = true }
+alloy-signer-local = { workspace = true }
+alloy = { workspace = true }
+ethabi = { workspace = true }
+
+# Test utilities
+tokio-test = { workspace = true }
+
+# For running services in tests
+tower = { workspace = true }
+axum = { workspace = true }
+
+# Note: IPFS hash computation (cid, multihash, sha2) now provided by nebula-kms lit-protocol feature
+
+# WebSocket dependencies for real rollup event testing
+tokio-tungstenite = "0.21"
+futures-util = "0.3"

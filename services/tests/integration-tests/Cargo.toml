@@ -1,0 +1,32 @@
+[package]
+name = "integration-tests"
+version.workspace = true
+edition.workspace = true
+description = "Integration tests for Nebula KMS services"
+
+# This is a test-only crate
+publish = false
+
+[dependencies]
+# Workspace dependencies
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Service dependencies for testing
+key-generation = { path = "../../key-generation" }
+key-retrieval = { path = "../../key-retrieval" }
+nebula-kms = { path = "../../nebula-kms" }
+
+# External SDKs for integration testing
+lit-rust-sdk = { workspace = true }
+
+# Test utilities
+tokio-test = { workspace = true }
+wiremock = "0.6"

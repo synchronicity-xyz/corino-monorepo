@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  key-retrieval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder  # Use the builder stage for development
+    volumes:
+      # Mount source code for live reloading (if using cargo-watch)
+      - .:/app
+      - cargo-cache:/usr/local/cargo/registry
+      - target-cache:/app/target
+    environment:
+      - RUST_LOG=debug
+      - RUST_BACKTRACE=1
+    command: cargo run
+    ports:
+      - "3001:3001"
+
+volumes:
+  cargo-cache:
+  target-cache:
